@@ -793,3 +793,112 @@ em { color: var(--pom); }
 .stk--2 { background: #fff; color: var(--esp); border: 1.5px solid rgba(74, 26, 51, 0.18); transform: rotate(-0.8deg); }
 .stk:hover { transform: rotate(0deg) translateY(-4px) scale(1.05); box-shadow: 0 8px 0 rgba(74, 26, 51, 0.2); }
 @media (prefers-reduced-motion: reduce) { .stk { transition: none; } }
+
+/* ==========================================================================
+   Review round (draft): fixes from the 5-reviewer pass against the Snoozey
+   checklist. Everything here is an override; delete this block to undo it.
+   ========================================================================== */
+
+/* --- Contrast: muted text passes 4.5:1 on every pink/flax surface --- */
+:root { --rose: #9b3a52; --muted: #9b3a52; }
+.type__cue { color: var(--esp); }
+.ph { color: #7a4a5a; }
+
+/* --- Section headings: only the dot is accented, not the whole word --- */
+.bigdot span.ln, .bigdot span.ln__in, .bigdot span.tk { color: inherit; }
+
+/* --- Headlines and intros wrap cleanly (no lonely last word) --- */
+.intro__text, .bigdot, .contact__title, .feature__big-title, .dc h2, .page-title,
+.next-proj .display, .proj__block h2, .subhead h3 { text-wrap: balance; }
+p, .lede, .pcard__sum, .ticket__meta, .proj-meta dd, .eyebrow, .dc p { text-wrap: pretty; }
+
+/* --- Hero deck card titles are h2 now (heading order h1 > h2) --- */
+.dc h2 { position: absolute; left: 0; right: 0; top: 52%; margin: 0; text-align: center; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.7rem, 5vh, 3rem); letter-spacing: -0.03em; line-height: 1.1; }
+/* The label under the deck is a quiet caption, not a second big button */
+.pillbtn { background: transparent; color: var(--esp); border: 1px solid var(--line); min-width: 0; font-size: clamp(0.95rem, 2vh, 1.2rem); }
+
+/* --- Focus is visible on dark surfaces too --- */
+:focus-visible { outline-width: 2px; }
+.ticket__stub :focus-visible, .feature--panel :focus-visible, .wins :focus-visible, .next-proj:focus-visible { outline-color: var(--pink); }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 400; padding: 10px 16px; border-radius: 999px; background: var(--esp); color: var(--ivory);
+  font-weight: 600; font-size: 14px; transition: top 0.2s var(--ease); }
+.skip:focus { top: 12px; }
+.noscript { padding: calc(var(--nav-h) + 60px) var(--gutter) 60px; max-width: 60ch; }
+.noscript a { text-decoration: underline; }
+
+/* --- Press feedback: every button scales to 0.97 in about 120ms --- */
+.btn:active, .circ:active, .pillbtn:active, .tab:nth-child(n):active, .nav__links a:active,
+.ticket__copy:active, .drawer__copy:active, .socials a:active, .drawer__close:active { transform: scale(0.97); transition-duration: 0.12s; }
+
+/* --- Success: one small pulse on every copy, as well as the label --- */
+@keyframes confirm-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.035); } 100% { transform: scale(1); } }
+.is-pulse { animation: confirm-pulse 0.34s cubic-bezier(0.2, 0, 0, 1); }
+
+/* --- Contact drawer: opens in 250ms, closes in 200ms, contents enter 30ms apart --- */
+.drawer__panel { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.drawer__backdrop { transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.drawer.is-open .drawer__panel { transition: transform 0.25s var(--ease); }
+.drawer.is-open .drawer__backdrop { transition: opacity 0.25s var(--ease); }
+.drawer__panel > :not(.drawer__close) { opacity: 0; transform: translateY(6px); transition: opacity 0.15s ease-out, transform 0.15s ease-out; }
+.drawer.is-open .drawer__panel > :not(.drawer__close) { opacity: 1; transform: none; transition: opacity 0.25s ease-out, transform 0.3s var(--ease); }
+.drawer.is-open .drawer__panel > :nth-child(2) { transition-delay: 0.06s; }
+.drawer.is-open .drawer__panel > :nth-child(3) { transition-delay: 0.09s; }
+.drawer.is-open .drawer__panel > :nth-child(4) { transition-delay: 0.12s; }
+.drawer.is-open .drawer__panel > :nth-child(5) { transition-delay: 0.15s; }
+.drawer.is-open .drawer__panel > :nth-child(6) { transition-delay: 0.18s; }
+.drawer.is-open .drawer__panel > :nth-child(7) { transition-delay: 0.21s; }
+
+/* --- Reduced motion: states still change, nothing moves on hover --- */
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .circ:hover, .tab:nth-child(n):hover, .stk:hover, .nav__links a:hover, .socials a:hover, .ttcard:hover, .story:hover,
+  .card:hover .pcard, .btn:active, .circ:active, .tab:nth-child(n):active, .drawer__panel > * { transform: none !important; }
+}
+
+/* --- Reduced motion or no GSAP: the hero headline still shows --- */
+html:not(.js-motion) .scene__sticky { height: auto; overflow: visible; }
+html:not(.js-motion) .scene__frame { position: relative; inset: auto; margin: var(--frame); padding-top: calc(var(--nav-h) + 48px); }
+html:not(.js-motion) .scene__type { display: block; position: relative; inset: auto; padding: 0 var(--gutter); }
+html:not(.js-motion) .type { font-size: clamp(2.6rem, 8vw, 6.4rem); --fs: clamp(2.6rem, 8vw, 6.4rem); }
+html:not(.js-motion) .type__pron { position: static; display: block; margin-top: 0.8em; }
+html:not(.js-motion) .type__cue { display: none; }
+html:not(.js-motion) .scene__stage { position: relative; inset: auto; min-height: calc(min(52vh, 500px) + 22vh); padding: 32px 0 calc(10vh + 80px); }
+
+/* --- Project and experience pages --- */
+.proj__photo--empty .ph__inner svg { display: none; }
+@media (max-width: 860px) { .proj__photo--empty { aspect-ratio: 16 / 6; } }
+.proj .gallery figure.is-wide { grid-column: 1 / -1; }
+.proj .gallery figure.is-wide .frame { aspect-ratio: 16 / 10; }
+.stats:has(.stat:only-child) { max-width: 320px; }
+.stat b, .story__stat, .facts dd { font-variant-numeric: tabular-nums; }
+.plan-list { margin: 0; padding: 0; list-style: none; }
+.story:nth-child(3n) { background: var(--flax); }
+
+/* --- Small layout fixes --- */
+.subhead { flex-wrap: wrap; row-gap: 8px; }
+.film__item figcaption { letter-spacing: 0.08em; white-space: normal; }
+.logo, .nav__links { background: rgba(253, 251, 250, 0.96); }
+.footer a { display: inline-block; padding: 10px 4px; }
+@media (pointer: coarse) {
+  .nav__links a.nav__cta, .link, .socials a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* --- Phones --- */
+@media (max-width: 760px) {
+  /* keep About reachable from the bar */
+  .nav__links li:nth-last-child(2) { display: list-item; }
+  /* the pronunciation tag sits under the name instead of over "Creative" */
+  .type__pron { position: static; display: block; margin-top: 0.9em; font-size: 0.75rem; }
+  /* collection tabs stay on one row, attached to the folder */
+  .folder__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-left: 8px; }
+  .folder__tabs::-webkit-scrollbar { display: none; }
+  .tab:nth-child(n) { padding: 10px 14px 9px; white-space: nowrap; flex: none; }
+}
+
+/* Five campaign posts sit in one row on wide screens instead of 4 + 1 */
+@media (min-width: 900px) { .gig .phones--duo:has(.phone:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* Hero frame: equal gap on all four sides, and an edge that shows equally on every side */
+.scene__sticky { height: var(--view-h, 100svh); }
+.scene__frame::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(74, 26, 51, 0.1); pointer-events: none; }
+html:not(.js-motion) .scene__sticky { height: auto; }

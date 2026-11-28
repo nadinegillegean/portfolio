@@ -23,10 +23,11 @@
   <script>try { if (sessionStorage.getItem("sn_pt")) document.documentElement.classList.add("pt-cover"); } catch (e) {}</script>
 </head>
 <body data-page="about">
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav">
     <div class="wrap nav__inner">
-      <a class="logo" href="index.html" aria-label="Sofia Nadine — home">
+      <a class="logo" href="index.html" aria-label="SNG Sofia Nadine, home">
         <span class="logo__mark">SNG</span>
         <span>Sofia <em>Nadine</em></span>
       </a>
@@ -42,12 +43,12 @@
     </div>
   </header>
 
-  <main>
+  <main id="main"><noscript><div class="wrap noscript"><p class="eyebrow">Sofia Nadine Gillegean</p><p>This portfolio needs JavaScript to show the work. Email <a href="mailto:nadinegillegean@gmail.com">nadinegillegean@gmail.com</a> or turn JavaScript on and reload.</p></div></noscript>
     <section class="page-head about-head">
       <div class="wrap">
         <p class="eyebrow">About</p>
         <h1 class="page-title"><span class="line"><span><span class="swash">H</span>i, I'm <em>Sofia.</em></span></span></h1>
-        <p class="about-roles" aria-live="polite">I'm a <span class="about-roles__word" data-roles>model</span>.</p>
+        <p class="about-roles">I'm a <span class="about-roles__word" data-roles>model</span>.</p>
       </div>
     </section>
 
@@ -65,7 +66,7 @@
       </div>
     </section>
 
-    <section class="stories" data-section>
+    <section class="stories" id="stories" data-section>
       <div class="wrap">
         <h2 class="bigdot" data-reveal>Projects<span>.</span></h2>
         <div class="story-grid" data-stories></div>

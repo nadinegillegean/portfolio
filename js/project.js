@@ -45,15 +45,11 @@ window.renderPage = function (h) {
     );
   }
 
-  var titleWords = p.title.split(" ");
-  var lastWord = titleWords.pop();
-  var titleHTML =
-    '<span class="line"><span>' + (titleWords.length ? esc(titleWords.join(" ")) + " " : "") + "<em>" + esc(lastWord) + "</em></span></span>";
+  var titleHTML = h.titleHTML(p.title);
 
   var meta = [
     ["Role", p.role],
     ["Year", p.year],
-    ["Category", h.CATEGORY_LABEL[p.category]],
   ].filter(function (m) { return m[1]; });
   if (p.credits && p.credits.length) meta.push(["Credits", p.credits.join(" · ")]);
   if (soon) meta.push(["Status", "In progress"]);
@@ -63,8 +59,8 @@ window.renderPage = function (h) {
   // Two columns: the photo stays on the left, the details scroll on the right
   out +=
     '<div class="proj wrap">' +
-    '<aside class="proj__media"><div class="proj__photo">' +
-    h.media(p.cover, p.tone, soon ? "Photos coming soon" : p.title + " — cover", p.category, p.title) +
+    '<aside class="proj__media"><div class="proj__photo' + (p.cover ? "" : " proj__photo--empty") + '">' +
+    h.media(p.cover, p.tone, "Photo coming soon", p.category, p.title) +
     "</div></aside>" +
     '<div class="proj__info">';
 
@@ -105,10 +101,12 @@ window.renderPage = function (h) {
   }
 
   // Gallery
-  if (p.gallery && p.gallery.length) {
+  // Only real photos, and never the cover a second time
+  var gallery = (p.gallery || []).filter(function (g) { return g.src && g.src !== p.cover; });
+  if (gallery.length) {
     out += section("Gallery",
       '<div class="gallery">' +
-      p.gallery
+      gallery
         .map(function (g, i) {
           return (
             '<figure><div class="frame">' +
@@ -126,9 +124,10 @@ window.renderPage = function (h) {
   out +=
     '<a class="next-proj" href="project.html?id=' + encodeURIComponent(next.id) + '" data-section data-wave data-cursor="big">' +
     '<div class="wrap"><p class="eyebrow">Next project</p>' +
-    '<p class="display" style="font-weight:600">' + esc(next.title) + " →</p></div></a>";
+    '<p class="display">' + esc(next.title) + " →</p></div></a>";
 
   root.innerHTML = out;
+  h.markWide(root);
 
   // Wire any email buttons that were just rendered
   Array.prototype.forEach.call(root.querySelectorAll("[data-email]"), function (a) {

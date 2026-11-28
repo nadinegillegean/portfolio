@@ -22,13 +22,21 @@
       }
     })(document.documentElement);
   </script>
+  <script>
+    /* The hero frame is sized to the window's real visible height, so its gap is equal on all four sides */
+    (function (h) {
+      function fit() { h.style.setProperty("--view-h", h.clientHeight + "px"); }
+      fit(); addEventListener("resize", fit); addEventListener("DOMContentLoaded", fit);
+    })(document.documentElement);
+  </script>
   <script>try { if (sessionStorage.getItem("sn_pt")) document.documentElement.classList.add("pt-cover"); } catch (e) {}</script>
 </head>
 <body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav">
     <div class="wrap nav__inner">
-      <a class="logo" href="index.html" aria-label="Sofia Nadine — home">
+      <a class="logo" href="index.html" aria-label="SNG Sofia Nadine, home">
         <span class="logo__mark">SNG</span>
         <span>Sofia <em>Nadine</em></span>
       </a>
@@ -44,7 +52,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main"><noscript><div class="wrap noscript"><p class="eyebrow">Sofia Nadine Gillegean</p><p>This portfolio needs JavaScript to show the work. Email <a href="mailto:nadinegillegean@gmail.com">nadinegillegean@gmail.com</a> or turn JavaScript on and reload.</p></div></noscript>
     <section class="scene" data-story>
       <div class="scene__sticky">
        <div class="scene__frame">

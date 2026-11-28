@@ -20,7 +20,7 @@ window.renderPage = function (h) {
       '<p class="eyebrow">404</p>' +
       '<h1 class="page-title"><span class="line"><span>Page <em>not found.</em></span></span></h1>' +
       '<p class="lede" style="margin-inline:auto">That page could not be found.</p>' +
-      '<p style="margin-top:32px"><a class="btn" href="index.html#experience">Back to experience</a></p>' +
+      '<p style="margin-top:32px"><a class="btn" href="about.html#stories">Back to experience</a></p>' +
       "</div></section>";
     return;
   }
@@ -33,19 +33,17 @@ window.renderPage = function (h) {
     return '<section class="proj__block" data-reveal><h2>' + esc(title) + "</h2><div>" + inner + "</div></section>";
   }
 
-  var words = o.name.split(" ");
-  var last = words.pop();
-  var titleHTML = '<span class="line"><span>' + (words.length ? esc(words.join(" ")) + " " : "") + "<em>" + esc(last) + "</em></span></span>";
+  var titleHTML = h.titleHTML(o.name);
 
   // Same layout as project pages: photo on the left, details on the right
   var out =
     '<div class="proj wrap">' +
-    '<aside class="proj__media"><div class="proj__photo">' + h.media(o.cover, o.tone, o.name + " photo", o.icon, o.name) + "</div></aside>" +
+    '<aside class="proj__media"><div class="proj__photo' + (o.cover ? "" : " proj__photo--empty") + '">' + h.media(o.cover, o.tone, "Photo coming soon", o.icon, o.name) + "</div></aside>" +
     '<div class="proj__info"><header class="proj__head">' +
-    '<p class="eyebrow">' + esc(o.years) + " · " + esc(o.place) + "</p>" +
+    '<p class="eyebrow">' + esc(o.role) + "</p>" +
     '<h1 class="page-title">' + titleHTML + "</h1>" +
     '<p class="lede">' + esc(o.summary) + "</p>" +
-    '<dl class="proj-meta"><div><dt>Role</dt><dd>' + esc(o.role) + "</dd></div><div><dt>Years</dt><dd>" + esc(o.years) + "</dd></div><div><dt>Where</dt><dd>" + esc(o.place) + "</dd></div></dl>" +
+    '<dl class="proj-meta"><div><dt>Years</dt><dd>' + esc(o.years) + "</dd></div><div><dt>Where</dt><dd>" + esc(o.place) + "</dd></div></dl>" +
     "</header>";
 
   if (o.did && o.did.length) {
@@ -54,14 +52,16 @@ window.renderPage = function (h) {
   if (o.results && o.results.length) {
     out += section("Results", '<div class="stats">' + o.results.map(function (s) { return '<div class="stat"><b>' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>"; }).join("") + "</div>");
   }
-  if (o.gallery && o.gallery.length) {
+  var gallery = (o.gallery || []).filter(function (g) { return g.src && g.src !== o.cover; });
+  if (gallery.length) {
     out += section("Gallery", '<div class="gallery">' +
-      o.gallery.map(function (g, i) {
+      gallery.map(function (g, i) {
         return '<figure><div class="frame">' + h.media(g.src, ((o.tone + i) % 8) + 1, g.caption, o.icon, g.caption) + "</div>" + (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
       }).join("") + "</div>");
   }
   out += "</div></div>";
 
-  out += '<a class="next-proj" href="org.html?id=' + encodeURIComponent(next.id) + '" data-section><div class="wrap"><p class="eyebrow">Next</p><p class="display" style="font-weight:600">' + esc(next.name) + " →</p></div></a>";
+  out += '<a class="next-proj" href="org.html?id=' + encodeURIComponent(next.id) + '" data-section><div class="wrap"><p class="eyebrow">Next</p><p class="display">' + esc(next.name) + " →</p></div></a>";
   root.innerHTML = out;
+  h.markWide(root);
 };
