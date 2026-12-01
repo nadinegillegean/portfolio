@@ -152,11 +152,25 @@ window.SITE = {
     { stat: "4 campuses", title: "Gateway Summer Camp", org: "gateway", tag: "DLSU Student Delegate", text: "Campus visits at NUS, SMU, LASALLE and SUTD, and the Award of Excellence for Best Teamwork." },
   ],
 
-  // Skills shown as a receipt on the About page.
+  // Tool cards on the About page: `mono` is the tile letters, `use` is one line on what it is for.
+  // A group of plain strings (see Languages) shows as a short line instead of cards.
   toolkit: [
-    { group: "Creative", items: ["Photoshop", "Lightroom", "After Effects", "DaVinci Resolve", "CapCut", "Canva"] },
-    { group: "Work", items: ["MS Office", "Google Workspace"] },
-    { group: "Code", items: ["Python", "C++"] },
+    { group: "Creative", items: [
+      { name: "Photoshop", mono: "Ps", use: "Publication materials and graphics" },
+      { name: "Lightroom", mono: "Lr", use: "Editing shoot photos" },
+      { name: "After Effects", mono: "Ae", use: "Motion graphics for promos" },
+      { name: "DaVinci Resolve", mono: "Dv", use: "Editing choir and event videos" },
+      { name: "CapCut", mono: "Cc", use: "Quick reels and TikToks" },
+      { name: "Canva", mono: "Cv", use: "Social posts and layouts" },
+    ] },
+    { group: "Work", items: [
+      { name: "MS Office", mono: "Ms", use: "Excel cue sheets and financial statements" },
+      { name: "Google Workspace", mono: "Gw", use: "Shared calendars and team files" },
+    ] },
+    { group: "Code", items: [
+      { name: "Python", mono: "Py", use: "Coursework and small scripts" },
+      { name: "C++", mono: "C+", use: "Programming coursework" },
+    ] },
     { group: "Languages", items: ["English", "Filipino"] },
   ],
 

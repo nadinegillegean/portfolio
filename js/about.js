@@ -66,16 +66,38 @@ window.renderPage = function (h) {
       .join("")
   );
 
-  // Skills as a sheet of stickers, grouped
-  var n = 0;
+  // Experience timeline, from the CV: current roles first, then the most recently finished
+  var ended = function (e) { return /present/i.test(e.years) ? 9999 : Number((e.years.match(/\d{4}/g) || [0]).pop()); };
+  var began = function (e) { return Number((e.years.match(/\d{4}/) || [0])[0]); };
+  var jobs = ((window.SITE.cv || {}).experience || []).slice().sort(function (a, b) { return ended(b) - ended(a) || began(b) - began(a); });
+  fill(
+    "[data-timeline]",
+    jobs
+      .map(function (e) {
+        return (
+          '<li class="tl__item" data-reveal><span class="tl__years">' + esc(e.years) + "</span>" +
+          '<details class="tl__card"><summary><span class="tl__org">' + esc(e.org) + '</span><span class="tl__role">' + esc(e.role) + "</span></summary>" +
+          "<ul>" + e.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></details></li>"
+        );
+      })
+      .join("")
+  );
+  // Opening an entry changes the page height: re-measure the scroll animations
+  Array.prototype.forEach.call(document.querySelectorAll(".tl__card"), function (d) {
+    d.addEventListener("toggle", function () { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); });
+  });
+
+  // Toolkit: a card per tool; a group of plain strings (languages) becomes one short line
   var sheet = window.SITE.toolkit
     .map(function (g) {
-      return (
-        '<div class="stk__group" data-reveal><h3 class="stk__name">' + esc(g.group) + "</h3><ul class=\"stk__list\">" +
-        g.items.map(function (t) { n += 1; return '<li class="stk stk--' + (n % 3) + '">' + esc(t) + "</li>"; }).join("") +
-        "</ul></div>"
-      );
+      var plain = g.items.every(function (t) { return typeof t === "string"; });
+      var body = plain
+        ? '<p class="tool__line">' + g.items.map(esc).join(" &middot; ") + "</p>"
+        : '<ul class="tool__grid">' + g.items.map(function (t) {
+            return '<li class="tool"><span class="tool__mono" aria-hidden="true">' + esc(t.mono) + "</span><b>" + esc(t.name) + "</b><span>" + esc(t.use) + "</span></li>";
+          }).join("") + "</ul>";
+      return '<div class="tool__group" data-reveal><h3 class="tool__name">' + esc(g.group) + "</h3>" + body + "</div>";
     })
     .join("");
-  fill("[data-receipt]", '<div class="stk__sheet">' + sheet + "</div>");
+  fill("[data-receipt]", '<div class="tool__sheet">' + sheet + "</div>");
 };
