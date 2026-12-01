@@ -245,6 +245,7 @@ window.SITE = {
         { title: "McDonald's PH", note: "Post 3", url: "https://www.instagram.com/p/Df849L3lZEE/" },
         { title: "McDonald's PH", note: "Post 4", url: "https://www.instagram.com/p/Df3z9TAo_yX/" },
         { title: "McDonald's PH", note: "Post 5", url: "https://www.instagram.com/p/DgR1P3TkTrc/" },
+        { title: "McDonald's PH", note: "Post 6", url: "https://www.instagram.com/p/DgZkt_sh8z5/" },
       ],
     },
     { id: "empty-modelling", category: "modelling", empty: true, title: "More coming soon" },

@@ -897,6 +897,9 @@ html:not(.js-motion) .scene__stage { position: relative; inset: auto; min-height
 
 /* Five campaign posts sit in one row on wide screens instead of 4 + 1 */
 @media (min-width: 900px) { .gig .phones--duo:has(.phone:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* Six posts: two rows of three, or one row on very wide screens */
+@media (min-width: 900px) { .gig .phones--duo:has(.phone:nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .gig .phones--duo:has(.phone:nth-child(6)) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 /* Hero frame: equal gap on all four sides, and an edge that shows equally on every side */
 .scene__sticky { height: var(--view-h, 100svh); }
