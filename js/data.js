@@ -220,6 +220,7 @@ window.SITE = {
         { title: "UNIQLO PH", note: "Reel 3", url: "https://www.instagram.com/reel/DfyqaGQjgth/" },
         { title: "UNIQLO PH", note: "Reel 4", url: "https://www.instagram.com/reel/DgCHMSfBbIE/", projectOnly: true },
         { title: "UNIQLO PH", note: "Post 5", url: "https://www.instagram.com/p/Df_G5v8hqdk/", projectOnly: true },
+        { title: "UNIQLO PH", note: "Reel 6", url: "https://www.instagram.com/reel/DgcE5oEFGWe/", projectOnly: true },
       ],
       // TODO for the in-depth write-up: add `process` (the brief, the shoot day, my part) and
       // `outcome` (results), plus `stats`, `credits` and a `gallery` of BTS stills. Each one
