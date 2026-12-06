@@ -139,7 +139,7 @@ window.SITE = {
     "https://www.tiktok.com/@sofiagillegean/video/7618145948186709269",
     "https://www.tiktok.com/@sofiagillegean/video/7631835590568332564",
     "https://www.tiktok.com/@sofiagillegean/video/7648824706279181589",
-    "",
+    "https://www.tiktok.com/@sofiagillegean/video/7714295643203767573",
   ],
 
   // Short stories for the About page (not a CV): stat, title, tag, one sentence.
